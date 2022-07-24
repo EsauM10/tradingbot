@@ -127,7 +127,7 @@ utilizar qualquer biblioteca de análise técnica como [FinTA](https://github.co
 ```Python
 from talib import stream
 from trading.helpers import filter_data_by
-from trading.util import Action, Candle
+from trading.models import Action, Candle
 from trading.strategies import TradingStrategy
 
 class BollingerBandsStrategy(TradingStrategy):
