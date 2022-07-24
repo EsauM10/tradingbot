@@ -1,4 +1,4 @@
-from trading.util import Action, Candle
+from trading.models import Action, Candle
 from trading.exceptions import StopTradingBot
 from trading.strategies import TradingStrategy
 

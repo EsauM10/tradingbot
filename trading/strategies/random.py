@@ -1,5 +1,5 @@
 import random
-from trading.util import Action, Candle
+from trading.models import Action, Candle
 from trading.strategies import TradingStrategy
 
 class RandomStrategy(TradingStrategy):

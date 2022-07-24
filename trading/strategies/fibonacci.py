@@ -2,7 +2,7 @@ from typing import Literal
 from trading.exceptions import StopTradingBot
 from trading.helpers import get_max_price, get_min_price
 from trading.strategies import TradingStrategy
-from trading.util import Action, Candle, Color
+from trading.models import Action, Candle, Color
 
 FibonacciLevels = Literal['23.6', '38.2', '50', '61.8']
 

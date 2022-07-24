@@ -2,9 +2,8 @@ import pytest, time
 from pytest import MonkeyPatch
 from datetime import datetime
 from trading.exceptions import StopTradingBot, TransactionCanceled
-from trading.setup import TradingSetup
 from trading.strategies.signals import DATE_FORMAT, Entry, ListOfSignalsStrategy
-from trading.util import Action
+from trading.models import Action, TradingSetup
 
 setup = TradingSetup(
     asset='',

@@ -1,6 +1,5 @@
 from abc import ABC, abstractmethod
-from trading.setup import TradingSetup
-from trading.util import Transaction
+from trading.models import Transaction, TradingSetup
 
 
 class RecoveryStrategy(ABC):

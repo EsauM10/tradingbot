@@ -3,7 +3,7 @@ from datetime import datetime
 
 from trading.exceptions import StopTradingBot
 from trading.strategies.fibonacci import FibonacciStrategy, Level
-from trading.util import Action, Candle
+from trading.models import Action, Candle
 
 start_time = datetime.now()
 end_time   = start_time

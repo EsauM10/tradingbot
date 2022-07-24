@@ -1,6 +1,6 @@
 from pytest import MonkeyPatch
 from trading.strategies.random import RandomStrategy, random
-from trading.util import Action
+from trading.models import Action
 
 
 def test_should_buy_when_a_positive_value_is_raffled(monkeypatch: MonkeyPatch):

@@ -1,6 +1,5 @@
 from trading.recovery import Martingale, Soros
-from trading.setup import TradingSetup
-from trading.util import Action, Transaction
+from trading.models import Action, Transaction, TradingSetup
 
 # ============================= Martingale ============================= #
 def test_should_double_next_entry_value_for_martingale():

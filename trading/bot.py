@@ -1,10 +1,9 @@
 import time
-from trading.util import Action, Transaction
+from trading.models import Action, Transaction, TradingSetup
 from trading.exceptions import HoldAction, StopLossReached, StopGainReached, TransactionCanceled, StopTradingBot
 from trading.exchanges import Exchange
 from trading.recovery import Martingale, RecoveryStrategy, Soros
 from trading.strategies import TradingStrategy
-from trading.setup import TradingSetup
     
 class TradingBot:
     def __init__(self, exchange: Exchange, setup: TradingSetup, strategy: TradingStrategy):
@@ -104,7 +103,7 @@ class TradingBot:
                 
             except HoldAction: pass
             except TransactionCanceled as ex: 
-                print(ex)
+                print(f'{ex}')
             except (StopGainReached, StopLossReached, StopTradingBot):
                 self.stop()
                 

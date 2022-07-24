@@ -1,6 +1,6 @@
 from datetime import datetime
 from typing import Literal
-from trading.util import Action, Candle, Transaction
+from trading.models import Action, Candle, Transaction
 from trading.exceptions import TransactionCanceled
 from trading.exchanges import Exchange
 from iqoptionapi.stable_api import IQ_Option
@@ -13,7 +13,7 @@ class IQOptionExchange(Exchange):
 
 
     def balance(self) -> float:
-        return self.api.get_balance()
+        return self.api.get_balance()  # type: ignore
 
     def change_account(self, mode: AccountModes):
         self.api.change_balance(mode)

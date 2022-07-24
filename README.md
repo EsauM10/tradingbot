@@ -22,7 +22,7 @@ Essa é a estrutura mínima que seu bot deve ter para funcionar.
 A estratégia RandomStrategy se baseia no cara ou coroa para fazer entrada, foi utilizada apenas como exemplo.
 ```Python
 from trading.bot import TradingBot
-from trading.setup import TradingSetup
+from trading.models import TradingSetup
 from trading.strategies.random import RandomStrategy
 from trading.exchanges.iqoption import IQOptionExchange
 
@@ -48,7 +48,7 @@ print(f'** Lucro obtido: R$ {bot.profit}')
 Sua lista de entradas precisa estar no mesmo formato do exemplo abaixo
 ```Python
 from trading.bot import TradingBot
-from trading.setup import TradingSetup
+from trading.models import TradingSetup
 from trading.strategies.signals import ListOfSignalsStrategy
 from trading.exchanges.iqoption import IQOptionExchange
 
@@ -71,9 +71,8 @@ print(f'** Lucro obtido: R$ {bot.profit}')
 
 ### Alerta de preços
 ```Python
-from trading.util import Action
 from trading.bot import TradingBot
-from trading.setup import TradingSetup
+from trading.models import Action, TradingSetup
 from trading.strategies.prices import PriceAlert, PriceMonitorStrategy
 from trading.exchanges.iqoption import IQOptionExchange
 
@@ -98,7 +97,7 @@ print(f'** Lucro obtido: R$ {bot.profit}')
 Essa estratégia opera na reversão do movimento quando o preço atinge o nível desejado. Isso significa que se o preço está caindo e atinge o nível 61.8%, uma compra será efetuada.
 ```Python
 from trading.bot import TradingBot
-from trading.setup import TradingSetup
+from trading.models import TradingSetup
 from trading.exchanges.iqoption import IQOptionExchange
 from trading.strategies.fibonacci import Level, FibonacciStrategy
 

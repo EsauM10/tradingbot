@@ -3,7 +3,7 @@ from datetime import datetime
 
 from trading.exceptions import StopTradingBot
 from trading.strategies.prices import PriceAlert, PriceMonitorStrategy
-from trading.util import Action, Candle
+from trading.models import Action, Candle
 
 start_time = datetime.now()
 end_time   = start_time

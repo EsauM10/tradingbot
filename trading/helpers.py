@@ -1,6 +1,6 @@
 import numpy as np
 from numpy import ndarray
-from trading.util import Candle
+from trading.models import Candle
 
 PRICE_KEYS = ['high', 'low', 'open', 'close']
 

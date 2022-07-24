@@ -1,15 +1,5 @@
 from datetime import datetime
-from enum import Enum, auto
-
-class Action(Enum):
-    BUY = auto()
-    SELL = auto()
-    HOLD = auto()
-
-class Color(Enum):
-    GREEN = 'green'
-    RED   = 'red'
-    GREY  = 'grey'
+from trading.models import Color
 
 
 class Candle:
@@ -52,21 +42,3 @@ class Candle:
     def __eq__(self, other: object) -> bool:
         if(not isinstance(other, Candle)): return False
         return other.id == self.id
-
-
-class Transaction:
-    def __init__(self, id: int, asset: str, expiration_time: int, money_amount: float, action: Action) -> None:
-        self.id              = id
-        self.asset           = asset
-        self.expiration_time = expiration_time
-        self.money_amount    = money_amount
-        self.action          = action
-        self.status          = 'uncompleted'
-        self.profit          = 0.0
-    
-    @property
-    def is_completed(self) -> bool:
-        return self.status != 'uncompleted'
-    
-    def __str__(self) -> str:
-        return f'<status={self.status}, profit={self.profit}>'

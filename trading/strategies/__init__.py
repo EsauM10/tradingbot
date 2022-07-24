@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from trading.util import Action, Candle
+from trading.models import Action, Candle
 
 
 class TradingStrategy(ABC):

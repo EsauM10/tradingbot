@@ -1,8 +1,7 @@
 import time, re
 from datetime import datetime
-from trading.util import Action, Candle
+from trading.models import Action, Candle, TradingSetup
 from trading.exceptions import StopTradingBot, TransactionCanceled
-from trading.setup import TradingSetup
 from trading.strategies import TradingStrategy
 
 DATE_FORMAT = '%d/%m/%Y %H:%M'

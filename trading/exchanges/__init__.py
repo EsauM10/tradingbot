@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from trading.util import Action, Candle, Transaction
+from trading.models import Action, Candle, Transaction
 
 
 class Exchange(ABC):

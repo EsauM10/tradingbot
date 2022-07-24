@@ -3,7 +3,7 @@ from pytest import MonkeyPatch
 from datetime import datetime
 from trading.exceptions import TransactionCanceled
 from trading.exchanges.iqoption import IQOptionExchange
-from trading.util import Action, Candle, Transaction
+from trading.models import Action, Candle, Transaction
 
 
 def test_should_connect_with_correct_credentials(monkeypatch: MonkeyPatch):

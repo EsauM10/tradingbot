@@ -2,7 +2,7 @@ import pytest
 import numpy as np
 import trading.helpers as helpers
 from datetime import datetime, timedelta
-from trading.util import Candle
+from trading.models import Candle
 
 start_time = datetime.now() - timedelta(minutes=1)
 end_time   = datetime.now()
