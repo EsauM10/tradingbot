@@ -6,6 +6,13 @@ from trading.setup import TradingSetup
 from trading.strategies.signals import DATE_FORMAT, Entry, ListOfSignalsStrategy
 from trading.util import Action
 
+setup = TradingSetup(
+    asset='',
+    timeframe=0,
+    money_amount=1.0,
+    stopgain=1.0,
+    stoploss=1.0
+)
 
 def test_should_parse_a_entry_string():
     entry_string = '15/04;17:00;NZDUSD-OTC;M5;PUT'
@@ -19,12 +26,12 @@ def test_should_parse_a_entry_string():
 
 
 def test_should_return_true_if_string_matches_a_pattern():
-    strategy = ListOfSignalsStrategy([], setup=None)
+    strategy = ListOfSignalsStrategy([], setup=setup)
     result   = strategy.matches(entry='15/04;17:06;USDCHF;M1;PUT')
     assert result == True
 
 def test_should_return_false_if_string_do_not_matches_a_pattern():
-    strategy = ListOfSignalsStrategy([], setup=None)
+    strategy = ListOfSignalsStrategy([], setup=setup)
     result   = strategy.matches(entry='15/04]17:32;EURUSD;M1;PUT')
     assert result == False
 
@@ -40,13 +47,13 @@ def test_should_parse_a_string_list():
         Entry('15/04;17:08;AUDCAD;M1;PUT'),
         Entry('15/04;17:06;USDCHF;M1;PUT'),
     ]
-    strategy = ListOfSignalsStrategy([], setup=None)
+    strategy = ListOfSignalsStrategy([], setup=setup)
     entries  = strategy.parse_data(entries=string_list)
     assert entries == reversed_entries
 
 
 def test_should_raises_an_exception_when_entries_is_empty():
-    strategy = ListOfSignalsStrategy([], setup=None)
+    strategy = ListOfSignalsStrategy([], setup=setup)
     with pytest.raises(StopTradingBot):
         strategy.evaluate(candles=[])
 

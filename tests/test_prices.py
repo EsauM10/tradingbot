@@ -1,7 +1,12 @@
 import pytest
+from datetime import datetime
+
 from trading.exceptions import StopTradingBot
 from trading.strategies.prices import PriceAlert, PriceMonitorStrategy
 from trading.util import Action, Candle
+
+start_time = datetime.now()
+end_time   = start_time
 
 candles = [
     Candle(
@@ -11,8 +16,8 @@ candles = [
         high=0.988615, 
         low=0.988547, 
         volume=15, 
-        start_time=None, 
-        end_time=None
+        start_time=start_time, 
+        end_time=end_time
     )
 ]
 

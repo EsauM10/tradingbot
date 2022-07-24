@@ -26,7 +26,7 @@ def test_should_raises_an_exception_when_the_transaction_was_canceled(monkeypatc
     exchange = IQOptionExchange(email='', password='')
     monkeypatch.setattr(exchange.api, 'buy', buy)
     with pytest.raises(TransactionCanceled):
-        exchange.buy(asset='', expiration=0, amount=0, action=None)
+        exchange.buy(asset='', expiration=0, amount=0, action=Action.BUY)
     
 
 def test_should_return_a_transaction(monkeypatch: MonkeyPatch):
@@ -84,7 +84,7 @@ def test_should_wait_until_the_transaction_status_is_completed(monkeypatch: Monk
     exchange = IQOptionExchange(email='', password='')
     monkeypatch.setattr(exchange.api, 'check_win_v4', check_win)
 
-    transaction = Transaction(id=0, asset='', expiration_time=0, money_amount=0, action=None)
+    transaction = Transaction(id=0, asset='', expiration_time=0, money_amount=0, action=Action.BUY)
     exchange.wait(transaction)
     
     assert transaction.is_completed == True
