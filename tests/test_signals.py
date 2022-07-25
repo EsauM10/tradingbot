@@ -1,7 +1,7 @@
 import pytest, time
 from pytest import MonkeyPatch
 from datetime import datetime
-from trading.exceptions import StopTradingBot, TransactionCanceled
+from trading.exceptions import HoldAction, StopTradingBot
 from trading.strategies.signals import DATE_FORMAT, Entry, ListOfSignalsStrategy
 from trading.models import Action, TradingSetup
 
@@ -65,7 +65,7 @@ def test_should_raises_an_exception_when_the_entry_remaining_time_is_negative(mo
     add_one_minute_from_entry_hour = lambda : entry.target_hour.timestamp() + 60
     monkeypatch.setattr(time, 'time', add_one_minute_from_entry_hour)
     
-    with pytest.raises(TransactionCanceled):
+    with pytest.raises(HoldAction):
         strategy.evaluate(candles=[])
     
 

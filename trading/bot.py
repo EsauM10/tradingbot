@@ -100,11 +100,10 @@ class TradingBot:
                 elif(self.should_do_martingale(transaction)):
                     self.do_martingale(transaction)
                 
-                
-            except HoldAction: pass
-            except TransactionCanceled as ex: 
+            except HoldAction as ex:
                 print(f'{ex}')
-            except (StopGainReached, StopLossReached, StopTradingBot):
+            except (StopGainReached, StopLossReached, StopTradingBot, TransactionCanceled) as ex:
+                print(f'{ex}')
                 self.stop()
                 
             time.sleep(self.time_interval)

@@ -1,7 +1,7 @@
 import time, re
 from datetime import datetime
 from trading.models import Action, Candle, TradingSetup
-from trading.exceptions import StopTradingBot, TransactionCanceled
+from trading.exceptions import HoldAction, StopTradingBot
 from trading.strategies import TradingStrategy
 
 DATE_FORMAT = '%d/%m/%Y %H:%M'
@@ -69,7 +69,7 @@ class ListOfSignalsStrategy(TradingStrategy):
         self.setup.timeframe = entry.timeframe
         
         if(entry.remaining_time_in_seconds < 0):
-            raise TransactionCanceled(f'** [{entry.asset}]: Nao foi possivel realizar a operacao')
+            raise HoldAction(f'** [{entry.asset}]: Nao foi possivel realizar a operacao')
 
         print(f'** [{entry.asset}]: Operacao agendada para {entry.hour}')
         time.sleep(entry.remaining_time_in_seconds)
