@@ -2,6 +2,8 @@ import numpy as np
 from numpy import ndarray
 from trading.models import Candle
 
+NumpyFloat = np.dtype[np.float64]
+
 PRICE_KEYS = ['high', 'low', 'open', 'close']
 
 def filter_data_by(data: list[Candle], key:str) -> ndarray:
@@ -29,7 +31,20 @@ def get_max_price(candles: list[Candle], price_type: str) -> float:
 
 def get_min_price(candles: list[Candle], price_type: str) -> float:
     if(not price_type in PRICE_KEYS):
-        raise Exception(f'Informe uma key valida: {PRICE_KEYS}')
+        raise KeyError(f'Informe uma key valida: {PRICE_KEYS}')
     
     data = filter_data_by(data=candles, key=price_type)
     return float(data.min())
+
+
+def get_open_prices(candles: list[Candle]) -> ndarray[int, NumpyFloat]:
+    return filter_data_by(candles, key='open')
+
+def get_close_prices(candles: list[Candle]) -> ndarray[int, NumpyFloat]:
+    return filter_data_by(candles, key='close')
+
+def get_high_prices(candles: list[Candle]) -> ndarray[int, NumpyFloat]:
+    return filter_data_by(candles, key='high')
+
+def get_low_prices(candles: list[Candle]) -> ndarray[int, NumpyFloat]:
+    return filter_data_by(candles, key='low')

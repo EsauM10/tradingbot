@@ -69,3 +69,23 @@ def test_should_return_the_lower_price():
     expected = min(low_prices)
     result   = helpers.get_min_price(candles, price_type='low')
     assert result == expected
+
+def test_should_return_a_list_with_open_prices():
+    expected_prices = np.array([0.988586, 0.988611, 0.988562, 0.988651, 0.988658, 0.988721])
+    open_prices = helpers.get_open_prices(candles)
+    assert (open_prices == expected_prices).all()
+
+def test_should_return_a_list_with_close_prices():
+    expected_prices = np.array([0.988608, 0.988563, 0.988651, 0.988675, 0.988725, 0.988701])
+    close_prices = helpers.get_close_prices(candles)
+    assert (close_prices == expected_prices).all()
+
+def test_should_return_a_list_with_high_prices():
+    expected_prices = np.array([0.988615, 0.988624, 0.988664, 0.988701, 0.988756, 0.988768])
+    high_prices = helpers.get_high_prices(candles)
+    assert (high_prices == expected_prices).all()
+
+def test_should_return_a_list_with_low_prices():
+    expected_prices = np.array([0.988547, 0.988523, 0.988557, 0.988571, 0.988658, 0.988685])
+    low_prices = helpers.get_low_prices(candles)
+    assert (low_prices == expected_prices).all()
