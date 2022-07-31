@@ -78,7 +78,9 @@ class TradingBot:
             raise StopLossReached('** Stop Loss atingido')
         if(self.stopgain_was_reached()):
             raise StopGainReached('** Stop Win atingido')
-    
+
+    def stop(self):
+        self._running = False    
 
     def run(self):
         asset          = self.setup.asset
@@ -107,7 +109,3 @@ class TradingBot:
                 self.stop()
                 
             time.sleep(self.time_interval)
-
-    
-    def stop(self):
-        self._running = False
