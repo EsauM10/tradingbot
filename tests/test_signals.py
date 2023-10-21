@@ -24,12 +24,12 @@ def test_should_parse_a_entry_string():
     assert entry.target_hour == expected_date
 
 
-def test_should_return_true_if_string_matches_a_pattern():
+def test_should_return_true_if_string_matches_the_correct_pattern():
     strategy = ListOfSignalsStrategy([], setup=setup)
     result   = strategy.matches(entry='15/04;17:06;USDCHF;M1;PUT')
     assert result == True
 
-def test_should_return_false_if_string_do_not_matches_a_pattern():
+def test_should_return_false_if_string_does_not_match_the_correct_pattern():
     strategy = ListOfSignalsStrategy([], setup=setup)
     result   = strategy.matches(entry='15/04]17:32;EURUSD;M1;PUT')
     assert result == False
@@ -98,3 +98,17 @@ def test_should_sell_when_a_sell_entry_is_passed(monkeypatch: MonkeyPatch):
 
     action = strategy.evaluate(candles=[])
     assert action == Action.SELL
+
+
+def test_should_ensure_what_candle_expiration_time_is_equal_to_entry_timeframe(monkeypatch: MonkeyPatch):
+    expiration = 5
+    setup = TradingSetup(asset='', timeframe=0, money_amount=0, stoploss=0, stopgain=0)
+    strategy = ListOfSignalsStrategy([f'15/04;17:06;EURUSD;M{expiration};PUT'], setup)
+
+    entry = strategy.entries[0]
+    subtract_one_minute_from_entry_hour = lambda : entry.target_hour.timestamp() - 60
+    monkeypatch.setattr(time, 'time', subtract_one_minute_from_entry_hour)
+    monkeypatch.setattr(time, 'sleep', lambda secs: 0)
+
+    strategy.evaluate(candles=[])
+    assert setup.expiration == expiration
