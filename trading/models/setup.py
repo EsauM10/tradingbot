@@ -1,10 +1,19 @@
 class TradingSetup:
-    def __init__(self, asset:str, timeframe:int, money_amount:float, 
-        stoploss:float, stopgain: float, martingales=0, factor=1.0, soros=0
-    ) -> None:
+    def __init__(self, 
+        asset: str, 
+        timeframe: int, 
+        money_amount: float, 
+        stoploss: float, 
+        stopgain: float,
+        expiration: int = 0, 
+        martingales:int = 0, 
+        factor: float = 1.0, 
+        soros: int = 0
+    ):
         self.asset          = asset
         self.timeframe      = timeframe
         self.__money_amount = money_amount
+        self.expiration     = expiration if(expiration > 0) else timeframe
         self.stoploss       = stoploss
         self.stopgain       = stopgain
         self.martingales    = martingales

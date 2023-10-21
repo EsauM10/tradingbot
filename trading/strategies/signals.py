@@ -64,9 +64,9 @@ class ListOfSignalsStrategy(TradingStrategy):
     def evaluate(self, candles: list[Candle]) -> Action:
         if(not self.entries): raise StopTradingBot()
 
-        entry                = self.entries.pop()
-        self.setup.asset     = entry.asset
-        self.setup.timeframe = entry.timeframe
+        entry                 = self.entries.pop()
+        self.setup.asset      = entry.asset
+        self.setup.expiration = entry.timeframe
         
         if(entry.remaining_time_in_seconds < 0):
             raise HoldAction(f'** [{entry.asset}]: Nao foi possivel realizar a operacao')

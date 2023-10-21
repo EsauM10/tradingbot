@@ -46,7 +46,7 @@ class TradingBot:
     def perform_transaction(self, action: Action) -> Transaction:
         asset      = self.setup.asset
         amount     = self.setup.money_amount
-        expiration = self.setup.timeframe
+        expiration = self.setup.expiration
 
         if(action == Action.HOLD):
             raise HoldAction()
