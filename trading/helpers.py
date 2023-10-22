@@ -48,3 +48,7 @@ def get_high_prices(candles: list[Candle]) -> ndarray[int, NumpyFloat]:
 
 def get_low_prices(candles: list[Candle]) -> ndarray[int, NumpyFloat]:
     return filter_data_by(candles, key='low')
+
+
+def price_reached_target(price: float, target_price: float) -> bool:
+    return  0.999985 < (price / target_price) < 1.000015

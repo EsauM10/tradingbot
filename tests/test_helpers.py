@@ -89,3 +89,17 @@ def test_should_return_a_list_with_low_prices():
     expected_prices = np.array([0.988547, 0.988523, 0.988557, 0.988571, 0.988658, 0.988685])
     low_prices = helpers.get_low_prices(candles)
     assert (low_prices == expected_prices).all()
+
+
+def test_should_return_true_if_the_price_reached_the_level(): 
+    target1 = helpers.price_reached_target(price=0.910612, target_price=0.910625)
+    target2 = helpers.price_reached_target(price=0.910638, target_price=0.910625)
+    assert target1 == True
+    assert target2 == True
+
+
+def test_should_return_false_if_the_price_not_reached_the_level(): 
+    target1 = helpers.price_reached_target(price=0.910610, target_price=0.910625)
+    target2 = helpers.price_reached_target(price=0.910640, target_price=0.910625)
+    assert target1 == False
+    assert target2 == False

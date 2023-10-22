@@ -1,6 +1,6 @@
 from typing import Literal
 from trading.exceptions import StopTradingBot
-from trading.helpers import get_max_price, get_min_price
+from trading.helpers import get_max_price, get_min_price, price_reached_target
 from trading.strategies import TradingStrategy
 from trading.models import Action, Candle, Color
 
@@ -25,9 +25,6 @@ class FibonacciStrategy(TradingStrategy):
         self.levels = levels
         print(f'** Levels: {self.levels}\n')
 
-    def price_reached_level(self, price: float, target_price: float) -> bool:
-        return  0.999985 < (price / target_price) < 1.000015
-
     def purchase_on_reversion(self, candle: Candle) -> Action:
         return Action.BUY if(candle.color == Color.RED) else Action.SELL
         
@@ -42,7 +39,7 @@ class FibonacciStrategy(TradingStrategy):
 
         for level in self.levels:
             target_price = level.get_fibonacci_price(max_price, min_price)
-            if(self.price_reached_level(price, target_price)):
+            if(price_reached_target(price, target_price)):
                 self.levels.remove(level)
                 return self.purchase_on_reversion(candle=last_candle)
         

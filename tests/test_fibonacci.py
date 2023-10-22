@@ -44,24 +44,6 @@ def test_should_calculate_price_for_all_fibonacci_levels():
     assert fibonacci_prices == expected_prices
 
 
-def test_should_return_true_if_the_price_reached_the_level():
-    strategy = FibonacciStrategy(levels=[])
-    
-    level1 = strategy.price_reached_level(price=0.910612, target_price=0.910625)
-    level2 = strategy.price_reached_level(price=0.910638, target_price=0.910625)
-    assert level1 == True
-    assert level2 == True
-
-
-def test_should_return_false_if_the_price_not_reached_the_level():
-    strategy = FibonacciStrategy(levels=[])
-    
-    level1 = strategy.price_reached_level(price=0.910610, target_price=0.910625)
-    level2 = strategy.price_reached_level(price=0.910640, target_price=0.910625)
-    assert level1 == False
-    assert level2 == False
-
-
 def test_should_buy_when_the_price_falls():
     red_candle = Candle(
         id=0,
