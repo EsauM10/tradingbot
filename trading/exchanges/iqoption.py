@@ -31,7 +31,7 @@ class IQOptionExchange(Exchange):
             raise TransactionCanceled('** Ativo/Timeframe nao disponivel\n')
         
         return Transaction(
-            id=id,
+            id=id, # type: ignore
             asset=asset, 
             expiration_time=expiration, 
             money_amount=amount, 
@@ -44,7 +44,7 @@ class IQOptionExchange(Exchange):
             raise Exception('O numero maximo de candles permitidos e 1000')
 
         data = self.api.get_candles(asset, timeframe*60, candles_amount, timestamp)
-        return [self.__format_candle(candle) for candle in data]
+        return [self.__format_candle(candle) for candle in data] # type: ignore
 
 
     def wait(self, transaction: Transaction) -> Transaction:

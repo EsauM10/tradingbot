@@ -1,6 +1,9 @@
+from trading.models.enums import Asset
+
+
 class TradingSetup:
     def __init__(self, 
-        asset: str, 
+        asset: Asset, 
         timeframe: int, 
         money_amount: float, 
         stoploss: float, 
