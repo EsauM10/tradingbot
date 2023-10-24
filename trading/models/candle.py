@@ -1,12 +1,19 @@
 from datetime import datetime
+import math
+import time
 from trading.models import Color
-
 
 class Candle:
     def __init__(self, 
-        id: int, open:float, close: float, high: float, low: float, 
-        volume:int, start_time:datetime, end_time: datetime
-    ) -> None:
+        id: int, 
+        open: float, 
+        close: float, 
+        high: float, 
+        low: float, 
+        volume: int, 
+        start_time: datetime, 
+        end_time: datetime
+    ):
         self.id     = id
         self.open   = open
         self.close  = close
@@ -15,6 +22,10 @@ class Candle:
         self.volume = volume
         self.start_time = start_time
         self.end_time = end_time
+    
+    def get_remaining_time_until_close(self) -> int:
+        time_difference = self.end_time.timestamp() - time.time()
+        return math.ceil(time_difference / 60)
     
     @property
     def color(self) -> Color:
@@ -26,7 +37,7 @@ class Candle:
         start = self.start_time.strftime('%H:%M')
         end   = self.end_time.strftime('%H:%M')
         return f'Candle(color={self.color.value}, start={start}, end={end})'
-    
+
     @property
     def to_dict(self):
         return {
