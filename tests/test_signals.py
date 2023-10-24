@@ -6,7 +6,7 @@ from trading.strategies.signals import DATE_FORMAT, Entry, ListOfSignalsStrategy
 from trading.models import Action, TradingSetup
 
 setup = TradingSetup(
-    asset='',
+    asset='AUDCAD',
     timeframe=0,
     money_amount=1.0,
     stopgain=1.0,
@@ -58,7 +58,7 @@ def test_should_raises_an_exception_when_entries_is_empty():
 
 
 def test_should_raises_an_exception_when_the_entry_remaining_time_is_negative(monkeypatch: MonkeyPatch):
-    setup = TradingSetup(asset='', timeframe=0, money_amount=0, stoploss=0, stopgain=0)
+    setup = TradingSetup(asset='AUDCAD', timeframe=0, money_amount=0, stoploss=0, stopgain=0)
     strategy = ListOfSignalsStrategy(['15/04;17:06;USDCHF;M1;PUT'], setup)
 
     entry = strategy.entries[0]
@@ -70,7 +70,7 @@ def test_should_raises_an_exception_when_the_entry_remaining_time_is_negative(mo
     
 
 def test_should_buy_when_a_buy_entry_is_passed(monkeypatch: MonkeyPatch):
-    setup = TradingSetup(asset='', timeframe=0, money_amount=0, stoploss=0, stopgain=0)
+    setup = TradingSetup(asset='AUDCAD', timeframe=0, money_amount=0, stoploss=0, stopgain=0)
     strategy = ListOfSignalsStrategy(
         entries=[
             '15/04;17:06;EURUSD;M1;CALL',
@@ -88,7 +88,7 @@ def test_should_buy_when_a_buy_entry_is_passed(monkeypatch: MonkeyPatch):
 
 
 def test_should_sell_when_a_sell_entry_is_passed(monkeypatch: MonkeyPatch):
-    setup = TradingSetup(asset='', timeframe=0, money_amount=0, stoploss=0, stopgain=0)
+    setup = TradingSetup(asset='AUDCAD', timeframe=0, money_amount=0, stoploss=0, stopgain=0)
     strategy = ListOfSignalsStrategy(['15/04;17:06;EURUSD;M1;PUT'], setup)
 
     entry = strategy.entries[0]
@@ -102,7 +102,7 @@ def test_should_sell_when_a_sell_entry_is_passed(monkeypatch: MonkeyPatch):
 
 def test_should_ensure_what_candle_expiration_time_is_equal_to_entry_timeframe(monkeypatch: MonkeyPatch):
     expiration = 5
-    setup = TradingSetup(asset='', timeframe=0, money_amount=0, stoploss=0, stopgain=0)
+    setup = TradingSetup(asset='AUDCAD', timeframe=0, money_amount=0, stoploss=0, stopgain=0)
     strategy = ListOfSignalsStrategy([f'15/04;17:06;EURUSD;M{expiration};PUT'], setup)
 
     entry = strategy.entries[0]

@@ -7,7 +7,7 @@ def make_transaction() -> Transaction:
 
 def test_should_double_next_entry_value_for_martingale():
     martingale  = Martingale(count=0)
-    setup       = TradingSetup(asset='', timeframe=0, money_amount=2.0, factor=1.0, stoploss=0.0, stopgain=0.0) 
+    setup       = TradingSetup(asset='AUDCAD', timeframe=0, money_amount=2.0, factor=1.0, stoploss=0.0, stopgain=0.0) 
     transaction = make_transaction()
     result      = martingale.calculate(setup=setup, transaction=transaction)
     assert result == 4.0
@@ -39,7 +39,7 @@ def test_should_sum_the_profit_with_the_initial_money_for_soros():
     soros       = Soros(count=0)
     transaction = make_transaction()
     transaction.profit = 1.0
-    setup       = TradingSetup(asset='', timeframe=1, money_amount=2.0, stoploss=0.0, stopgain=0.0)
+    setup       = TradingSetup(asset='AUDCAD', timeframe=1, money_amount=2.0, stoploss=0.0, stopgain=0.0)
     result      = soros.calculate(setup=setup, transaction=transaction)
     assert result == 3.0
 
