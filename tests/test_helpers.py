@@ -99,7 +99,7 @@ def test_should_return_true_if_the_price_reached_the_level():
 
 
 def test_should_return_false_if_the_price_not_reached_the_level(): 
-    target1 = helpers.price_reached_target(price=0.910610, target_price=0.910625)
-    target2 = helpers.price_reached_target(price=0.910640, target_price=0.910625)
+    target1 = helpers.price_reached_target(price=0.910606, target_price=0.910625)
+    target2 = helpers.price_reached_target(price=0.910644, target_price=0.910625)
     assert target1 == False
     assert target2 == False
