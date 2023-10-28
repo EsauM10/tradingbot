@@ -23,13 +23,13 @@ class FibonacciStrategy(TradingStrategy):
     def __init__(self, levels: list[Level], candles_amount: int = 100) -> None:
         super().__init__(candles_amount)
         self.levels = levels
-        print(f'** Levels: {self.levels}\n')
+        print(f'[tradingbot]: Levels={self.levels}\n')
 
     def purchase_on_reversion(self, candle: Candle) -> Action:
         return Action.BUY if(candle.color == Color.RED) else Action.SELL
         
     def evaluate(self, candles: list[Candle]) -> Action:
-        if(not self.levels): raise StopTradingBot()
+        if(not self.levels): raise StopTradingBot('')
 
         max_price   = get_max_price(candles, price_type='high')
         min_price   = get_min_price(candles, price_type='low')

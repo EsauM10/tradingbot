@@ -52,9 +52,9 @@ class TradingBot:
             raise HoldAction()
         
         transaction = self.exchange.buy(asset, expiration, amount, action)
-        print(f'** [{asset}]: Operacao iniciada   -> {action.name}')
+        print(f'[{asset}]: Operacao iniciada   -> (action={action.name}, expiration={expiration}min)')
         self.exchange.wait(transaction)
-        print(f'** [{asset}]: Operacao finalizada -> {transaction}\n')
+        print(f'[{asset}]: Operacao finalizada -> {transaction}\n')
         return transaction
 
 
@@ -75,9 +75,9 @@ class TradingBot:
 
     def verify_if_should_stop(self):
         if(self.stoploss_was_reached()): 
-            raise StopLossReached('** Stop Loss atingido')
+            raise StopLossReached('Stop Loss atingido')
         if(self.stopgain_was_reached()):
-            raise StopGainReached('** Stop Win atingido')
+            raise StopGainReached('Stop Win atingido')
 
     def stop(self):
         self._running = False    

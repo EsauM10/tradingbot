@@ -48,7 +48,6 @@ class Entry:
 class ListOfSignalsStrategy(TradingStrategy):
     def __init__(self, entries: list[str], setup: TradingSetup) -> None:
         super().__init__(candles_amount=0)
-        
         self.entries = self.parse_data(entries)
         self.setup   = setup
 
@@ -62,15 +61,15 @@ class ListOfSignalsStrategy(TradingStrategy):
         return [Entry(entry_string=entry) for entry in entries if(self.matches(entry))]
 
     def evaluate(self, candles: list[Candle]) -> Action:
-        if(not self.entries): raise StopTradingBot()
+        if(not self.entries): raise StopTradingBot('')
 
         entry                 = self.entries.pop()
         self.setup.asset      = entry.asset
         self.setup.expiration = entry.timeframe
         
         if(entry.remaining_time_in_seconds < 0):
-            raise HoldAction(f'** [{entry.asset}]: Nao foi possivel realizar a operacao')
+            raise HoldAction(f'[{entry.asset}]: Nao foi possivel realizar a operacao')
 
-        print(f'** [{entry.asset}]: Operacao agendada para {entry.hour}')
+        print(f'[{entry.asset}]: Operacao agendada para {entry.hour}')
         time.sleep(entry.remaining_time_in_seconds)
         return entry.action

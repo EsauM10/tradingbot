@@ -28,7 +28,7 @@ class IQOptionExchange(Exchange):
         status, id = self.api.buy(amount, asset, direction, expiration)
 
         if(not status): 
-            raise TransactionCanceled('** Ativo/Timeframe nao disponivel\n')
+            raise TransactionCanceled('Ativo/Timeframe nao disponivel\n')
         
         return Transaction(
             id=id, # type: ignore

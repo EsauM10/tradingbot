@@ -41,7 +41,7 @@ bot      = TradingBot(exchange, setup, strategy)
 
 exchange.connect()
 bot.run()
-print(f'** Lucro obtido: R$ {bot.profit}')
+print(f'Lucro obtido: R$ {bot.profit}')
 ```
 
 ### Lista de sinais
@@ -66,7 +66,7 @@ bot      = TradingBot(exchange, setup, strategy)
 
 exchange.connect()
 bot.run()
-print(f'** Lucro obtido: R$ {bot.profit}')
+print(f'Lucro obtido: R$ {bot.profit}')
 ```
 
 ### Alerta de preços
@@ -90,7 +90,7 @@ bot      = TradingBot(exchange, setup, strategy)
 
 exchange.connect()
 bot.run()
-print(f'** Lucro obtido: R$ {bot.profit}')
+print(f'Lucro obtido: R$ {bot.profit}')
 ```
 
 ### Retração de Fibonacci
@@ -163,7 +163,7 @@ bot      = TradingBot(exchange, setup, strategy)
 
 exchange.connect()
 bot.run()
-print(f'** Lucro obtido: R$ {bot.profit}')
+print(f'Lucro obtido: R$ {bot.profit}')
 ```
 
 ## Exceptions
@@ -177,7 +177,7 @@ from trading.exceptions import StopTradingBot
 def evaluate(self, candles: list[Candle]) -> Action:
     ...
     
-    if(should_stop): raise StopTradingBot()
+    if(should_stop): raise StopTradingBot('')
     ...
     return Action.HOLD
 ```

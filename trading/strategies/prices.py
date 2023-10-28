@@ -19,16 +19,16 @@ class PriceMonitorStrategy(TradingStrategy):
     def __init__(self, alerts: list[PriceAlert]) -> None:
         super().__init__(candles_amount=1)
         self.alerts = alerts
-        print(f'** Alertas: {self.alerts}')
+        print(f'[tradingbot]: Alerts={self.alerts}')
 
     def remove_alert(self, alert: PriceAlert):
         self.alerts.remove(alert)
 
     def evaluate(self, candles: list[Candle]) -> Action:
-        if(not self.alerts): raise StopTradingBot()
+        if(not self.alerts): raise StopTradingBot('')
 
         price = candles[-1].close
-        print(f'Preço atual: {price}', end='\r')
+        print(f'[tradingbot]: Preço atual => {price}', end='\r')
 
         for alert in self.alerts:
             if(alert.should_purchase(price)):

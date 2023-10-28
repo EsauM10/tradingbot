@@ -16,4 +16,4 @@ class Transaction:
         return self.status != 'uncompleted'
     
     def __str__(self) -> str:
-        return f'<status={self.status}, profit={self.profit}>'
+        return f'(status={self.status}, profit={self.profit})'
