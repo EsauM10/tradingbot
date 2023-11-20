@@ -5,7 +5,8 @@ from trading.exceptions import TransactionCanceled
 from trading.exchanges import Exchange
 from iqoptionapi.stable_api import IQ_Option
 
-AccountModes = Literal['REAL', 'PRACTICE']
+AccountMode = Literal['REAL', 'PRACTICE']
+AssetOption = Literal['binary', 'turbo']
 
 class IQOptionExchange(Exchange):
     def __init__(self, email: str, password: str) -> None:
@@ -15,7 +16,7 @@ class IQOptionExchange(Exchange):
     def balance(self) -> float:
         return self.api.get_balance()  # type: ignore
 
-    def change_account(self, mode: AccountModes):
+    def change_account(self, mode: AccountMode):
         self.api.change_balance(mode)
 
     def connect(self) -> bool:
@@ -47,6 +48,15 @@ class IQOptionExchange(Exchange):
         return [self.__format_candle(candle) for candle in data] # type: ignore
 
 
+    def get_open_assets(self, option: AssetOption = 'turbo') -> list[str]:
+        all_assets = self.api.get_all_open_time()
+        return [
+            asset
+            for asset, data in all_assets[option].items()
+            if(data['open'] == True)
+        ]
+
+    
     def wait(self, transaction: Transaction) -> Transaction:
         result, profit = self.api.check_win_v4(transaction.id)
         transaction.status = result
