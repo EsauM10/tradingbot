@@ -25,7 +25,7 @@ class TradingBot:
         initial_amount = self.setup.money_amount
         
         for level in range(recovery.count):
-            logger.info(f'** [{self.setup.asset}]: {recovery} {level+1}')
+            logger.info(f'[{self.setup.asset}]: {recovery} {level+1}')
             money_amount = recovery.calculate(self.setup, transaction)
             self.setup.set_money(money_amount)
              
@@ -50,14 +50,15 @@ class TradingBot:
         asset      = self.setup.asset
         amount     = self.setup.money_amount
         expiration = self.setup.expiration
+        timeframe  = self.setup.timeframe
 
         if(action == Action.HOLD):
             raise HoldAction()
         
         transaction = self.exchange.buy(asset, expiration, amount, action)
-        logger.info(f'[{asset}]: Operacao iniciada   -> (action={action.name}, expiration={expiration}min)')
+        logger.info(f'Transação iniciada: direction={action.name}, expiration={expiration}min, timeframe=M{timeframe}, value={amount}')
         self.exchange.wait(transaction)
-        logger.info(f'[{asset}]: Operacao finalizada -> {transaction}\n')
+        logger.info(f'Transação finalizada: profit={transaction.profit} status={transaction.status}')
         return transaction
 
 
@@ -78,9 +79,9 @@ class TradingBot:
 
     def verify_if_should_stop(self):
         if(self.stoploss_was_reached()): 
-            raise StopLossReached('Stop Loss atingido')
+            raise StopLossReached(f'Stop Loss de $ {self.setup.stoploss} atingido')
         if(self.stopgain_was_reached()):
-            raise StopGainReached('Stop Win atingido')
+            raise StopGainReached(f'Take profit de $ {self.setup.stopgain} atingido ')
 
     def stop(self):
         self._running = False    

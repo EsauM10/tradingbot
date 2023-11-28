@@ -29,7 +29,7 @@ class IQOptionExchange(Exchange):
         status, id = self.api.buy(amount, asset, direction, expiration)
 
         if(not status): 
-            raise TransactionCanceled('Ativo/Timeframe nao disponivel\n')
+            raise TransactionCanceled('Ativo/Timeframe não disponível\n')
         
         return Transaction(
             id=id, # type: ignore
@@ -42,7 +42,7 @@ class IQOptionExchange(Exchange):
     def get_candles(self, asset:str, timeframe:int, candles_amount:int, timestamp:float) -> list[Candle]:
         if(candles_amount <= 0): return []
         if(candles_amount > 1000): 
-            raise Exception('O numero maximo de candles permitidos e 1000')
+            raise Exception('O número máximo de candles permitidos é 1000')
 
         data = self.api.get_candles(asset, timeframe*60, candles_amount, timestamp)
         return [self.__format_candle(candle) for candle in data] # type: ignore
