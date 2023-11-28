@@ -13,7 +13,7 @@ class TradingBot:
         self.exchange      = exchange
         self.setup         = setup
         self.strategy      = strategy
-        self.time_interval = 0.5
+        self.time_interval = 0.05
         self._running      = False
         self._profit       = 0.0
 
