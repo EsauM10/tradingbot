@@ -7,7 +7,7 @@ logging.basicConfig(
 )
 
 class TradingLogger:
-    __logger: logging.Logger | None = None
+    __logger: 'logging.Logger | None' = None
 
     @staticmethod
     def instance() -> logging.Logger:
