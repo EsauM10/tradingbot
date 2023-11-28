@@ -1,10 +1,13 @@
 import time
+from trading.logger import TradingLogger
 from trading.models import Action, Transaction, TradingSetup
 from trading.exceptions import HoldAction, StopLossReached, StopGainReached, TransactionCanceled, StopTradingBot
 from trading.exchanges import Exchange
 from trading.recovery import Martingale, RecoveryStrategy, Soros
 from trading.strategies import TradingStrategy
-    
+
+logger = TradingLogger.instance()
+
 class TradingBot:
     def __init__(self, exchange: Exchange, setup: TradingSetup, strategy: TradingStrategy):
         self.exchange      = exchange
@@ -22,7 +25,7 @@ class TradingBot:
         initial_amount = self.setup.money_amount
         
         for level in range(recovery.count):
-            print(f'** [{self.setup.asset}]: {recovery} {level+1}')
+            logger.info(f'** [{self.setup.asset}]: {recovery} {level+1}')
             money_amount = recovery.calculate(self.setup, transaction)
             self.setup.set_money(money_amount)
              
@@ -52,9 +55,9 @@ class TradingBot:
             raise HoldAction()
         
         transaction = self.exchange.buy(asset, expiration, amount, action)
-        print(f'[{asset}]: Operacao iniciada   -> (action={action.name}, expiration={expiration}min)')
+        logger.info(f'[{asset}]: Operacao iniciada   -> (action={action.name}, expiration={expiration}min)')
         self.exchange.wait(transaction)
-        print(f'[{asset}]: Operacao finalizada -> {transaction}\n')
+        logger.info(f'[{asset}]: Operacao finalizada -> {transaction}\n')
         return transaction
 
 
@@ -103,9 +106,10 @@ class TradingBot:
                     self.do_martingale(transaction)
                 
             except HoldAction as ex:
-                print(f'{ex}')
+                if(f'{ex}' != ''):
+                    logger.info(f'{ex}')
             except (StopGainReached, StopLossReached, StopTradingBot, TransactionCanceled) as ex:
-                print(f'{ex}')
+                logger.info(f'{ex}')
                 self.stop()
                 
             time.sleep(self.time_interval)
