@@ -1,7 +1,9 @@
+from trading.logger import TradingLogger
 from trading.models import Action, Candle
 from trading.exceptions import StopTradingBot
 from trading.strategies import TradingStrategy
 
+logger = TradingLogger.instance()
 
 class PriceAlert:
     def __init__(self, price: float, action: Action) -> None:
@@ -19,7 +21,7 @@ class PriceMonitorStrategy(TradingStrategy):
     def __init__(self, alerts: list[PriceAlert]) -> None:
         super().__init__(candles_amount=1)
         self.alerts = alerts
-        print(f'[tradingbot]: Alerts={self.alerts}')
+        logger.info(f'[tradingbot]: Alerts={self.alerts}')
 
     def remove_alert(self, alert: PriceAlert):
         self.alerts.remove(alert)
@@ -28,7 +30,7 @@ class PriceMonitorStrategy(TradingStrategy):
         if(not self.alerts): raise StopTradingBot('')
 
         price = candles[-1].close
-        print(f'[tradingbot]: Preço atual => {price}', end='\r')
+        logger.info(f'[tradingbot]: Preço atual => {price}')
 
         for alert in self.alerts:
             if(alert.should_purchase(price)):

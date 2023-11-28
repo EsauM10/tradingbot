@@ -1,9 +1,11 @@
 from typing import Literal
 from trading.exceptions import StopTradingBot
 from trading.helpers import get_max_price, get_min_price, price_reached_target
+from trading.logger import TradingLogger
 from trading.strategies import TradingStrategy
 from trading.models import Action, Candle, Color
 
+logger = TradingLogger.instance()
 FibonacciLevels = Literal['23.6', '38.2', '50', '61.8']
 
 class Level:
@@ -23,7 +25,7 @@ class FibonacciStrategy(TradingStrategy):
     def __init__(self, levels: list[Level], candles_amount: int = 100) -> None:
         super().__init__(candles_amount)
         self.levels = levels
-        print(f'[tradingbot]: Levels={self.levels}\n')
+        logger.info(f'[tradingbot]: Levels={self.levels}\n')
 
     def purchase_on_reversion(self, candle: Candle) -> Action:
         return Action.BUY if(candle.color == Color.RED) else Action.SELL
@@ -35,7 +37,7 @@ class FibonacciStrategy(TradingStrategy):
         min_price   = get_min_price(candles, price_type='low')
         last_candle = candles[-1]
         price       = last_candle.close
-        print(f'Preço atual: {price} | Max: {max_price} | Min: {min_price} ', end='\r')
+        logger.info(f'Preço atual: {price} | Max: {max_price} | Min: {min_price}')
 
         for level in self.levels:
             target_price = level.get_fibonacci_price(max_price, min_price)

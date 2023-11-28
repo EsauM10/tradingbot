@@ -1,11 +1,13 @@
 import time, re
 from datetime import datetime
+from trading.logger import TradingLogger
 from trading.models import Action, Candle, TradingSetup
 from trading.exceptions import HoldAction, StopTradingBot
 from trading.strategies import TradingStrategy
 
 DATE_FORMAT = '%d/%m/%Y %H:%M'
 PATTERN = r'^([0-2][0-9]|(3)[0-1])/(((0)[0-9])|((1)[0-2]));(?:[01]\d|2[0123]):(?:[012345]\d);[A-Z]{6}(-OTC){0,1};(M1|M5|M15);(CALL|PUT)$'
+logger  = TradingLogger.instance() 
 
 class Entry:
     asset: str
@@ -70,6 +72,6 @@ class ListOfSignalsStrategy(TradingStrategy):
         if(entry.remaining_time_in_seconds < 0):
             raise HoldAction(f'[{entry.asset}]: Nao foi possivel realizar a operacao')
 
-        print(f'[{entry.asset}]: Operacao agendada para {entry.hour}')
+        logger.info(f'[{entry.asset}]: Operacao agendada para {entry.hour}')
         time.sleep(entry.remaining_time_in_seconds)
         return entry.action
