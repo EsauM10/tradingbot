@@ -1,16 +1,16 @@
 from datetime import datetime
 from typing import Literal
+from trading.exchanges.decorators import IQOptionAPIDecorator
 from trading.models import Action, Candle, Transaction
 from trading.exceptions import TransactionCanceled
 from trading.exchanges import Exchange
-from iqoptionapi.stable_api import IQ_Option
 
 AccountMode = Literal['REAL', 'PRACTICE']
 AssetOption = Literal['binary', 'turbo']
 
 class IQOptionExchange(Exchange):
     def __init__(self, email: str, password: str) -> None:
-        self.api = IQ_Option(email, password)
+        self.api = IQOptionAPIDecorator(email, password)
 
 
     def balance(self) -> float:
