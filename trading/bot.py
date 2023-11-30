@@ -1,4 +1,5 @@
 import time
+from typing import Callable
 from trading.logger import TradingLogger
 from trading.models import Action, Transaction, TradingSetup
 from trading.exceptions import HoldAction, StopLossReached, StopGainReached, TransactionCanceled, StopTradingBot
@@ -9,10 +10,16 @@ from trading.strategies import TradingStrategy
 logger = TradingLogger.instance()
 
 class TradingBot:
-    def __init__(self, exchange: Exchange, setup: TradingSetup, strategy: TradingStrategy):
+    def __init__(self, 
+        exchange: Exchange, 
+        setup: TradingSetup, 
+        strategy: TradingStrategy,
+        on_stop: 'Callable[[], None] | None' = None
+    ):
         self.exchange      = exchange
         self.setup         = setup
         self.strategy      = strategy
+        self.on_stop       = on_stop
         self.time_interval = 0.05
         self._running      = False
         self._profit       = 0.0
@@ -84,7 +91,9 @@ class TradingBot:
             raise StopGainReached(f'Take profit de $ {self.setup.stopgain} atingido ')
 
     def stop(self):
-        self._running = False    
+        self._running = False
+        if(self.on_stop is not None):
+            self.on_stop()
 
     def run(self):
         asset          = self.setup.asset
