@@ -2,7 +2,7 @@ import time
 from typing import Callable
 from trading.logger import TradingLogger
 from trading.models import Action, Transaction, TradingSetup
-from trading.exceptions import HoldAction, StopLossReached, StopGainReached, TransactionCanceled, StopTradingBot
+from trading.exceptions import HoldAction, StopLossReached, StopGainReached
 from trading.exchanges import Exchange
 from trading.recovery import Martingale, RecoveryStrategy, Soros
 from trading.strategies import TradingStrategy
@@ -118,7 +118,7 @@ class TradingBot:
             except HoldAction as ex:
                 if(f'{ex}' != ''):
                     logger.info(f'{ex}')
-            except (StopGainReached, StopLossReached, StopTradingBot, TransactionCanceled) as ex:
+            except Exception as ex:
                 logger.info(f'{ex}')
                 self.stop()
                 

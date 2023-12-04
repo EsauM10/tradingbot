@@ -1,4 +1,3 @@
-import logging
 import time
 
 import iqoptionapi.stable_api as iqoptionapi
@@ -18,19 +17,14 @@ class IQOptionAPIDecorator(iqoptionapi.IQ_Option):
 
 
     def get_candles(self, ACTIVES: str, interval: int, count: int, endtime: float):
-        self.api.candles.candles_data = None
-        while True:
-            try:
-                if(ACTIVES not in OP_code.ACTIVES):
-                    print(f'Asset {ACTIVES} not found on constants')
-                    break
-                self.api.getcandles(
-                    OP_code.ACTIVES[ACTIVES], interval, count, endtime)
-                while self.check_connect and self.api.candles.candles_data == None:
-                    time.sleep(0.05)
-                if self.api.candles.candles_data != None:
-                    break
-            except:
-                logging.error('**error** get_candles need reconnect')
-                self.connect()
+        self.api.candles.candles_data = []
+        if(ACTIVES not in OP_code.ACTIVES):
+            raise Exception(f'Asset {ACTIVES} not found on constants')
+        
+        while True:   
+            self.api.getcandles(OP_code.ACTIVES[ACTIVES], interval, count, endtime)
+            while(self.check_connect() and not self.api.candles.candles_data):
+                time.sleep(0.05)
+            if(self.api.candles.candles_data):
+                break
         return self.api.candles.candles_data
