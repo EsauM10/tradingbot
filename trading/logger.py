@@ -15,3 +15,6 @@ class TradingLogger:
             TradingLogger.__logger = logging.getLogger('tradingbot')
         return TradingLogger.__logger
     
+    @staticmethod
+    def add_handler(handler: logging.Handler):
+        TradingLogger.instance().addHandler(handler)
