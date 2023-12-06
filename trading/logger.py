@@ -16,5 +16,7 @@ class TradingLogger:
         return TradingLogger.__logger
     
     @staticmethod
-    def add_handler(handler: logging.Handler):
+    def add_handler(handler: logging.Handler, clear: bool = False):
+        if(clear):
+            TradingLogger.instance().handlers.clear()
         TradingLogger.instance().addHandler(handler)
