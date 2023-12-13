@@ -1,9 +1,10 @@
 import time
+from typing import Any
 
 import iqoptionapi.stable_api as iqoptionapi
 import iqoptionapi.constants as OP_code
 
-class IQOptionAPIDecorator(iqoptionapi.IQ_Option):
+class IQOptionAPIDecorator(iqoptionapi.IQ_Option):    
     def check_win_v4(self, id_number):
         while True:
             try:
@@ -28,3 +29,17 @@ class IQOptionAPIDecorator(iqoptionapi.IQ_Option):
             if(self.api.candles.candles_data):
                 break
         return self.api.candles.candles_data
+    
+    
+    def get_all_init_v2(self) -> dict[str, Any]:
+        self.api.api_option_init_all_result_v2.clear()
+
+        if(self.check_connect() == False):
+            self.connect()
+
+        self.api.get_api_option_init_all_v2()
+        start_time = time.time()
+        while(not self.api.api_option_init_all_result_v2):
+            if(time.time() - start_time >= 30):
+                break
+        return self.api.api_option_init_all_result_v2 # type: ignore

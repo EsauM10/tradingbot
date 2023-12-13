@@ -1,12 +1,13 @@
 from datetime import datetime
-from typing import Literal
+from typing import Any, Literal
 from trading.exchanges.decorators import IQOptionAPIDecorator
 from trading.models import Action, Candle, Transaction
 from trading.exceptions import TransactionCanceled
 from trading.exchanges import Exchange
 
-AccountMode = Literal['REAL', 'PRACTICE']
-AssetOption = Literal['binary', 'turbo']
+AccountMode  = Literal['REAL', 'PRACTICE']
+AssetOption  = Literal['binary', 'turbo']
+FilterOption = Literal['all', 'open']
 
 class IQOptionExchange(Exchange):
     def __init__(self, email: str, password: str) -> None:
@@ -48,13 +49,20 @@ class IQOptionExchange(Exchange):
         return [self.__format_candle(candle) for candle in data] # type: ignore
 
 
-    def get_open_assets(self, option: AssetOption = 'turbo') -> list[str]:
-        all_assets = self.api.get_all_open_time()
-        return [
-            asset
-            for asset, data in all_assets[option].items()
-            if(data['open'] == True)
-        ]
+    def get_open_assets(self, option: AssetOption, filter: FilterOption = 'all') -> list[dict[str, Any]]:
+        assets = []
+        data = self.api.get_all_init_v2()
+        actives: dict[str, dict[str, Any]] = data[option]['actives']
+        
+        for active in actives.values():
+            is_open = False if(not active['enabled']) else not active['is_suspended']
+            asset_data = {'name': active['ticker'], 'open': is_open, 'schedule': active['schedule']}
+            
+            if(filter == 'open' and is_open):
+                assets.append(asset_data)
+            elif(filter == 'all'):
+                assets.append(asset_data)
+        return assets
 
     
     def wait(self, transaction: Transaction) -> Transaction:
