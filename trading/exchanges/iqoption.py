@@ -1,5 +1,6 @@
 from datetime import datetime
 from typing import Any, Literal
+import iqoptionapi.constants as OP_code
 from trading.exchanges.decorators import IQOptionAPIDecorator
 from trading.models import Action, Candle, Transaction
 from trading.exceptions import TransactionCanceled
@@ -53,10 +54,29 @@ class IQOptionExchange(Exchange):
         assets = []
         data = self.api.get_all_init_v2()
         actives: dict[str, dict[str, Any]] = data[option]['actives']
-        
+        groups: dict[str, str] = data.get('groups') or {}
+
         for active in actives.values():
+            ticker: str = active['ticker']
+            is_otc = active.get('provider') == 'OTC'
+            # The regular and the OTC version of an asset share the same ticker,
+            # so the OTC one gets the '-OTC' suffix (same convention as constants.ACTIVES).
+            name = f'{ticker}-OTC' if(is_otc and not ticker.endswith('-OTC')) else ticker
+
+            # iqoptionapi.constants.ACTIVES is outdated; register each asset id so
+            # get_candles/buy can resolve names that are missing from it.
+            OP_code.ACTIVES[name] = int(active['id'])
+
             is_open = False if(not active['enabled']) else not active['is_suspended']
-            asset_data = {'name': active['ticker'], 'open': is_open, 'schedule': active['schedule']}
+            group = str(groups.get(str(active.get('group_id')), '')).removeprefix('front.')
+            asset_data = {
+                'name': name,
+                'ticker': ticker,
+                'otc': is_otc,
+                'open': is_open,
+                'schedule': active['schedule'],
+                'group': group,  # e.g. 'forex', 'crypto currencies', 'indices'
+            }
             
             if(filter == 'open' and is_open):
                 assets.append(asset_data)
