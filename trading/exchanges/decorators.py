@@ -4,6 +4,8 @@ from typing import Any
 import iqoptionapi.stable_api as iqoptionapi
 import iqoptionapi.constants as OP_code
 
+WAIT_INTERVAL = 0.01
+
 class IQOptionAPIDecorator(iqoptionapi.IQ_Option):    
     def check_win_v4(self, id_number):
         while True:
@@ -42,4 +44,17 @@ class IQOptionAPIDecorator(iqoptionapi.IQ_Option):
         while(not self.api.api_option_init_all_result_v2):
             if(time.time() - start_time >= 30):
                 break
+            time.sleep(WAIT_INTERVAL)
         return self.api.api_option_init_all_result_v2 # type: ignore
+
+    def get_balances(self):
+        self.api.balances_raw = None
+        self.api.get_balances()
+        while(self.api.balances_raw is None):
+            time.sleep(WAIT_INTERVAL)
+        return self.api.balances_raw
+
+    def get_profile_ansyc(self):
+        while(self.api.profile.msg is None):
+            time.sleep(WAIT_INTERVAL)
+        return self.api.profile.msg
